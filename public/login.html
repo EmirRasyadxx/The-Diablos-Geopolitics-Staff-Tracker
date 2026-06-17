@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geo-Diagnostics — Login</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">◈</div>
+      GEO-DIAGNOSTICS
+    </div>
+
+    <div class="auth-card">
+      <div>
+        <div style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Masuk ke Sistem</div>
+        <div style="font-size: 12px; color: var(--text-muted);">Gunakan ID dan nama karyawan terdaftar</div>
+      </div>
+
+      <div id="error-msg" class="error-msg"></div>
+
+      <div class="input-group">
+        <label class="input-label" for="employeeId">ID Karyawan</label>
+        <input class="input input-mono" id="employeeId" type="text" placeholder="Contoh: DRV001" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="input-group">
+        <label class="input-label" for="name">Nama Lengkap</label>
+        <input class="input" id="name" type="text" placeholder="Nama sesuai kontrak" autocomplete="off">
+      </div>
+
+      <div class="input-group">
+        <label class="input-label" for="phone">Nomor HP</label>
+        <input class="input input-mono" id="phone" type="tel" placeholder="08xxxxxxxxxx" autocomplete="off">
+      </div>
+
+      <button class="btn btn-primary btn-full" id="login-btn" onclick="doLogin()">
+        Masuk ke Sistem
+      </button>
+    </div>
+
+    <div class="auth-footer">
+      Sistem monitoring internal.<br>
+      Hanya untuk karyawan terdaftar.
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="/js/login.js"></script>
+</body>
+</html>

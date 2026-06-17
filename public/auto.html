@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geo-Diagnostics — Memulai Shift...</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div style="min-height:100vh; background:#000; display:flex; align-items:center; justify-content:center;">
+    <div id="loader" class="spinner"></div>
+    <div id="error-msg" class="error-msg" style="position:fixed; bottom:24px; left:50%; transform:translateX(-50%);"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name');
+
+    if (!name) {
+      showError('Link tidak valid.');
+    } else {
+      startAuto(name);
+    }
+
+    function fetchWithTimeout(url, options, ms = 10000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), ms);
+      return fetch(url, { ...options, signal: controller.signal })
+        .finally(() => clearTimeout(timer));
+    }
+
+    async function startAuto(name) {
+      try {
+        // 1. Login by name
+        const loginRes = await fetchWithTimeout('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name }),
+        });
+        const loginData = await loginRes.json();
+        if (!loginRes.ok) {
+          showError(loginData.error || 'Nama tidak ditemukan.');
+          return;
+        }
+
+        sessionStorage.setItem('token', loginData.token);
+        sessionStorage.setItem('employee', JSON.stringify(loginData.employee));
+
+        // 2. Start shift
+        const shiftRes = await fetchWithTimeout('/api/shift/start', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${loginData.token}`,
+          },
+          body: JSON.stringify({ phoneNumber: '', consentGiven: true }),
+        });
+        const shiftData = await shiftRes.json();
+        if (!shiftRes.ok) {
+          showError(shiftData.error || 'Gagal memulai shift.');
+          return;
+        }
+
+        sessionStorage.setItem('shiftId', shiftData.shiftId);
+        sessionStorage.setItem('startedAt', shiftData.startedAt);
+        window.location.href = '/tracking';
+
+      } catch (e) {
+        if (e.name === 'AbortError') {
+          showError('Koneksi timeout. Coba buka link lagi.');
+        } else {
+          showError('Tidak dapat menghubungi server. Coba buka link lagi.');
+        }
+      }
+    }
+
+    function showError(msg) {
+      document.getElementById('loader').style.display = 'none';
+      const el = document.getElementById('error-msg');
+      el.textContent = msg;
+      el.classList.add('show');
+    }
+  </script>
+</body>
+</html>

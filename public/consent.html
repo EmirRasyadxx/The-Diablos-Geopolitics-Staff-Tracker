@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geo-Diagnostics — Informasi Sesi</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">◈</div>
+      GEO-DIAGNOSTICS
+    </div>
+
+    <div class="auth-card" style="max-width: 460px;">
+      <div class="consent-box">
+        <div class="consent-box-title">
+          ⚠ Informasi Sesi Kerja
+        </div>
+        <div class="consent-list">
+          <div class="consent-item">
+            <span class="consent-check">✓</span>
+            <span>Lokasi GPS real-time dikirim setiap <strong style="color:var(--text-primary)">30 detik</strong></span>
+          </div>
+          <div class="consent-item">
+            <span class="consent-check">✓</span>
+            <span>IP Address perangkat kamu akan direkam</span>
+          </div>
+          <div class="consent-item">
+            <span class="consent-check">✓</span>
+            <span>Nama ISP & estimasi lokasi jaringan</span>
+          </div>
+          <div class="consent-item">
+            <span class="consent-check">✓</span>
+            <span>Data disimpan sesuai kontrak kerja yang telah ditandatangani</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="error-msg" class="error-msg"></div>
+
+      <div class="input-group">
+        <label class="input-label" for="phone">Nomor HP (untuk identifikasi operator)</label>
+        <input class="input input-mono" id="phone" type="tel" placeholder="08xxxxxxxxxx" autocomplete="off">
+      </div>
+
+      <button class="btn btn-primary btn-full" id="start-btn" onclick="startShift()">
+        Mulai Shift
+      </button>
+
+      <div class="consent-agree">
+        Dengan menekan tombol di atas, kamu menyetujui<br>
+        perekaman data sesuai perjanjian kerja yang telah ditandatangani.
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="/js/consent.js"></script>
+</body>
+</html>
